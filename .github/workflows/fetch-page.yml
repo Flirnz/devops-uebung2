@@ -1,0 +1,17 @@
+name: CI
+
+on:
+  workflow_dispatch
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download webpage
+        run: curl -o file_html.html https://ai.fh-erfurt.de/
+
+      - name: Upload as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: artifact_example
+          path: file_html.html
